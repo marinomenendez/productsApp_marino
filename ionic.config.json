@@ -1,0 +1,7 @@
+{
+  "name": "productsApp_marino",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
