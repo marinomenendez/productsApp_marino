@@ -1,0 +1,33 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>product-form</ion-title>
+      <ion-buttons slot="end">
+        <ion-back-button default-href="#" title="Back to home"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">product-form</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-item>
+    <ion-input [(ngModel)]="name" placeholder="Nombre" name="name">
+    </ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input type="number" [(ngModel)]="stock" name="stock">
+    </ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input type="number" [(ngModel)]="price" name="price">
+    </ion-input>
+  </ion-item>
+  <ion-button (click)="save()">
+    Guardar
+  </ion-button>
+
+</ion-content>
