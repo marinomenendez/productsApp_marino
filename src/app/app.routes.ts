@@ -18,4 +18,8 @@ export const routes: Routes = [
     path: 'product-form',
     loadComponent: () => import('./pages/product-form/product-form.page').then( m => m.ProductFormPage)
   },
+    {
+    path: 'product-form/:id',
+    loadComponent: () => import('./pages/product-form/product-form.page').then( m => m.ProductFormPage)
+  },
 ];

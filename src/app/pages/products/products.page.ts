@@ -3,7 +3,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonContent, IonHeader, IonTitle, IonToolbar, IonBackButton, IonButtons, IonButton, IonList, IonItem } from '@ionic/angular/standalone';
 import { Products } from 'src/app/services/products';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { Product } from 'src/app/models/product.model';
 
 @Component({
   selector: 'app-products',
@@ -17,7 +18,8 @@ export class ProductsPage implements OnInit {
   products: any[] = [];
 
   constructor(
-    private service: Products
+    private service: Products,
+    private router: Router
   ) {}
 
   ngOnInit() {}
@@ -28,6 +30,12 @@ export class ProductsPage implements OnInit {
   async delete(id: number) {
     await this.service.delete(id);
     await this.ionViewWillEnter();
+  }
+
+  async edit(id: number, product: Product) {
+    console.log("update : "+id);
+    console.log(product);
+    this.router.navigate( ['product-form', id] );//this.router.navigate( ['products', id] );
   }
 
 }

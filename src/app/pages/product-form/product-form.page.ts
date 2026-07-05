@@ -3,7 +3,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonBackButton, IonButton, IonItem, IonInput } from '@ionic/angular/standalone';
 import { Products } from 'src/app/services/products';
-import { Router } from '@angular/router';
+import { Product } from 'src/app/models/product.model';
+import { ActivatedRoute, Router } from '@angular/router';
+import { UnaryFunction } from 'rxjs';
 
 @Component({
   selector: 'app-product-form',
@@ -14,22 +16,46 @@ import { Router } from '@angular/router';
 })
 export class ProductFormPage implements OnInit {
 
-  name = "";
-  stock = 0;
-  price = 0;
+  id: number | undefined;
+  name: string | undefined = "";
+  stock: number | undefined = 0;
+  price: number | undefined = 0;
+  p: Product | null = null;
 
-  constructor(private service: Products, private router: Router)
+  constructor(private service: Products, private router: Router, private activeRouter: ActivatedRoute)
   {}
 
-  ngOnInit() {
+  async ngOnInit() {
+    const id = this.activeRouter.snapshot.paramMap.get('id');
+    if (id)
+    {
+      console.log("productForm ngOnInit() "+id);
+      this.p = await this.service.getProduct( parseInt(id) );
+
+      this.id = this.p?.id;
+
+      this.name = this.p?.name;
+      this.stock = this.p?.stock;
+      this.price = this.p?.price;
+    }
+
   }
 
   async save() {
-    await this.service.create({
-      name: this.name,
-      stock: this.stock,
-      price: this.price
-    });
+    if (this.id) {
+      await this.service.update(this.id!, {
+        name: this.name,
+        stock: this.stock,
+        price: this.price
+      });
+    }
+    else {
+      await this.service.create({
+        name: this.name,
+        stock: this.stock,
+        price: this.price
+      });
+    }
 
     this.router.navigate( ['/products'] );
   }

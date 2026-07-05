@@ -6,7 +6,7 @@ import { Product } from '../models/product.model';
 })
 export class Products {
 
-  api = 'http://10.0.110.15:3000/api/products';
+  api = 'http://'+window.location.hostname+':3000/api/products';
 
   async getProducts() {
     const response = await fetch(this.api);
